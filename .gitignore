@@ -1,0 +1,46 @@
+# --- Python ---------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Ambienti virtuali
+.venv/
+venv/
+env/
+
+# Test e strumenti di analisi
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Credenziali e configurazioni locali ----------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+k8s/*secret*.yaml
+!k8s/*secret*.example.yaml
+
+# Kubeconfig (credenziali di accesso al cluster)
+kubeconfig
+*.kubeconfig
+
+# --- Risultati dell'esperimento -------------------------------
+risultati/
+pod.csv
+
+# --- Log ------------------------------------------------------
+*.log
+
+# --- Editor e sistema operativo -------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
