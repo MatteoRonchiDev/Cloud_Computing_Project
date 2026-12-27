@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titolo %}Firma la presenza{% endblock %}
+
+{% block contenuto %}
+<h1>Firma la presenza</h1>
+
+{% if messaggio %}
+  <p class="esito {{ 'ok' if ok else 'errore' }}">{{ messaggio }}</p>
+{% endif %}
+
+<!-- Il modulo invia i due campi con una richiesta POST all'indirizzo /firma -->
+<form method="post" action="/firma">
+  <label for="matricola">Matricola</label>
+  <input id="matricola" name="matricola" inputmode="numeric"
+         pattern="[0-9]{6}" maxlength="6" required>
+
+  <label for="codice">Codice lezione</label>
+  <input id="codice" name="codice" autocapitalize="characters"
+         maxlength="6" required>
+
+  <button type="submit">Firma</button>
+</form>
+{% endblock %}

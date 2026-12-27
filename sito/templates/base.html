@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <!-- Rende la pagina leggibile sugli smartphone: gli studenti firmano dal telefono -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titolo %}Presenze{% endblock %}</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 32rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: .3rem;
+      padding: .6rem;
+      font-size: 1.1rem;
+    }
+    button {
+      margin-top: 1.2rem;
+      padding: .7rem 1.4rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .esito { padding: .8rem 1rem; border-radius: .4rem; }
+    .ok { background: #dcfce7; }
+    .errore { background: #fee2e2; }
+    .codice {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: .4rem;
+      text-align: center;
+      margin: .5rem 0;
+    }
+  </style>
+</head>
+<body>
+  {% block contenuto %}{% endblock %}
+</body>
+</html>

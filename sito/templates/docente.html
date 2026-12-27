@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titolo %}Pagina del docente{% endblock %}
+
+{% block contenuto %}
+<h1>Pagina del docente</h1>
+
+{% if sessione %}
+  <p>Sessione aperta alle {{ sessione.aperta_alle }}, si chiude da sola tra circa {{ minuti_rimasti }} minuti.</p>
+  <p>Codice da mostrare in aula:</p>
+  <p class="codice">{{ sessione.codice }}</p>
+  <form method="post" action="/docente/chiudi">
+    <button type="submit">Chiudi sessione</button>
+  </form>
+{% else %}
+  <p>Nessuna sessione aperta.</p>
+  <form method="post" action="/docente/apri">
+    <button type="submit">Apri sessione</button>
+  </form>
+{% endif %}
+
+<h2>
+  Presenti: {{ presenti | length }}
+  {% if id_lezione %}<small>(lezione {{ id_lezione }})</small>{% endif %}
+</h2>
+
+<!-- Niente aggiornamento automatico: ogni aggiornamento sarebbe una richiesta
+     che tiene acceso il sito e impedirebbe a Knative di scendere a zero pod. -->
+<form method="get" action="/docente">
+  <button type="submit">Aggiorna elenco</button>
+</form>
+
+<ol>
+  {% for matricola in presenti %}
+    <li>{{ matricola }}</li>
+  {% endfor %}
+</ol>
+{% endblock %}
